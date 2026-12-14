@@ -16,6 +16,7 @@ import type { ProductFilterState } from '@/lib/procurement/types';
 import { getPublishedProducts } from '@/lib/content/repository';
 import type { ProcurementProduct } from '@/lib/content/serializers';
 import { SeoHead } from '@/components/seo/SeoHead';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
 const fromQuery = (value: string | string[] | undefined) => typeof value === 'string' ? value.split(',').filter(Boolean) : [];
 const sortProducts = (products: ProcurementProduct[], sort: string) => sort === 'name-asc'
@@ -24,7 +25,7 @@ const sortProducts = (products: ProcurementProduct[], sort: string) => sort === 
     ? [...products].sort((a, b) => b.name.localeCompare(a.name))
     : products;
 
-export default function Products({ products }: { products: ProcurementProduct[] }) {
+export default function Products({ products, settings }: { products: ProcurementProduct[]; settings?: PublicSettings }) {
   const router = useRouter();
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -110,11 +111,12 @@ export default function Products({ products }: { products: ProcurementProduct[] 
         <CompareTray count={compareIds.length} onClear={() => setCompareIds([])} onCompare={() => setShowComparison(true)} />
         <CompareDialog open={showComparison} onClose={() => setShowComparison(false)} products={comparedProducts} />
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
   );
 }
 
 export async function getStaticProps() {
-  return { props: { products: await getPublishedProducts() }, revalidate: 300 };
+  const [products, settings] = await Promise.all([getPublishedProducts(), getPublicSettings()])
+  return { props: { products, settings }, revalidate: 300 };
 }

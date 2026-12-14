@@ -1,0 +1,3 @@
+ALTER TABLE "Inquiry" ADD COLUMN "status" TEXT NOT NULL DEFAULT 'new';
+ALTER TABLE "Inquiry" ADD COLUMN "notes" TEXT;
+ALTER TABLE "Inquiry" ADD COLUMN "updatedAt" DATETIME;

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { RouterContext } from 'next/dist/shared/lib/router-context.shared-runtime'
 import type { NextRouter } from 'next/router'
 
-import { getNewsCategory, getNewsSourceLabel } from '../lib/content/news-presentation'
+import { getNewsCategory, getNewsSourceLabel, normalizeNewsCategory } from '../lib/content/news-presentation'
 import NewsPage from '../pages/news'
 
 test('news without a publisher source is clearly presented as an original procurement guide', () => {
@@ -23,6 +23,23 @@ test('news from an enabled content source keeps the source attribution available
     getNewsSourceLabel({ sourceUrl: 'https://source.example/article', sourceTitle: 'Source article' }),
     'Based on Source article.'
   )
+})
+
+test('normalizeNewsCategory keeps only the preset categories and drops anything else', () => {
+  assert.equal(normalizeNewsCategory('Procurement Guides'), 'Procurement Guides')
+  assert.equal(normalizeNewsCategory('  Industry Insights  '), 'Industry Insights')
+  assert.equal(normalizeNewsCategory('random text'), null)
+  assert.equal(normalizeNewsCategory(''), null)
+  assert.equal(normalizeNewsCategory(null), null)
+  assert.equal(normalizeNewsCategory(undefined), null)
+})
+
+test('normalizeNewsCategory accepts a custom known category list', () => {
+  const known = ['Factory Update', 'Parts Announcement']
+  assert.equal(normalizeNewsCategory('Factory Update', known), 'Factory Update')
+  assert.equal(normalizeNewsCategory('  Parts Announcement  ', known), 'Parts Announcement')
+  assert.equal(normalizeNewsCategory('Procurement Guides', known), null)
+  assert.equal(normalizeNewsCategory('', known), null)
 })
 
 test('news routes expose category filtering and source disclosure to readers', async () => {

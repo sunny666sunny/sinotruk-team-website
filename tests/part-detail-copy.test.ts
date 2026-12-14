@@ -84,5 +84,8 @@ test('part detail static routes include every unchanged part record', async () =
 
   assert.equal(result.fallback, false);
   assert.deepEqual(result.paths, parts.map((part) => ({ params: { part: part.id } })));
-  assert.deepEqual(await getStaticProps(), { props: {} });
+  const resultProps = await getStaticProps();
+  assert.equal(resultProps.revalidate, 300);
+  assert.ok(resultProps.props.settings);
+  assert.equal(resultProps.props.settings.contact.email, 'lucien@sinotrukteam.com');
 });

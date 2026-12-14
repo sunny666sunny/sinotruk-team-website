@@ -73,7 +73,7 @@ export default function PartEdit() {
     return (
       <AdminLayout title={isNew ? '添加配件' : '编辑配件'}>
         <div className="flex items-center justify-center py-20">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#26807d]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-signal" />
         </div>
       </AdminLayout>
     )
@@ -82,7 +82,7 @@ export default function PartEdit() {
   return (
     <AdminLayout title={isNew ? '添加配件' : '编辑配件'}>
       <div className="max-w-3xl">
-        <button onClick={() => router.back()} className="flex items-center gap-2 text-gray-500 hover:text-gray-700 mb-4">
+        <button onClick={() => router.back()} className="flex items-center gap-2 text-steel hover:text-ink mb-4">
           <ArrowLeft size={18} /> 返回配件列表
         </button>
 
@@ -90,33 +90,33 @@ export default function PartEdit() {
 
         <div className="space-y-6">
           {/* Basic Info */}
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-panel rounded-md border border-line p-6">
             <h2 className="text-lg font-semibold mb-4">基本信息</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">配件名称 *</label>
-                <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="例: HOWO TX Engine Cylinder Head" className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
+                <label className="block text-sm font-medium text-ink mb-1">配件名称 *</label>
+                <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="例: HOWO TX Engine Cylinder Head" className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">料号 *</label>
-                <input value={form.partNumber} onChange={e => setForm({ ...form, partNumber: e.target.value })} placeholder="例: WG9725590100" className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
+                <label className="block text-sm font-medium text-ink mb-1">料号 *</label>
+                <input value={form.partNumber} onChange={e => setForm({ ...form, partNumber: e.target.value })} placeholder="例: WG9725590100" className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">分类 *</label>
-                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]">
+                <label className="block text-sm font-medium text-ink mb-1">分类 *</label>
+                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal">
                   <option value="">选择分类</option>
                   {PART_CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">排序</label>
-                <input type="number" value={form.sortOrder} onChange={e => setForm({ ...form, sortOrder: Number(e.target.value) })} className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
+                <label className="block text-sm font-medium text-ink mb-1">排序</label>
+                <input type="number" value={form.sortOrder} onChange={e => setForm({ ...form, sortOrder: Number(e.target.value) })} className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">图片</label>
+                <label className="block text-sm font-medium text-ink mb-1">图片</label>
                 <div className="flex gap-2">
-                  <input value={form.image} onChange={e => setForm({ ...form, image: e.target.value })} placeholder="/images/parts/part.png" className="flex-1 px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
-                  <label className="flex items-center gap-1 px-3 py-2.5 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200 text-sm">
+                  <input value={form.image} onChange={e => setForm({ ...form, image: e.target.value })} placeholder="/images/parts/part.png" className="flex-1 px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
+                  <label className="flex items-center gap-1 px-3 py-2.5 bg-canvas rounded-lg cursor-pointer hover:bg-signal-soft text-sm">
                     <Upload size={16} /> {uploading ? '...' : '上传'}
                     <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleUpload(e.target.files[0])} />
                   </label>
@@ -124,34 +124,34 @@ export default function PartEdit() {
                 {form.image && <img src={form.image} className="mt-2 w-24 h-24 object-cover rounded border" alt="Preview" />}
               </div>
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">描述</label>
-                <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} rows={3} placeholder="配件描述..." className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
+                <label className="block text-sm font-medium text-ink mb-1">描述</label>
+                <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} rows={3} placeholder="配件描述..." className="w-full px-4 py-2.5 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
               </div>
             </div>
           </div>
 
           {/* Specifications */}
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-panel rounded-md border border-line p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold">规格参数</h2>
-              <button onClick={() => setForm({ ...form, specifications: [...form.specifications, { key: '', value: '' }] })} className="flex items-center gap-1 text-sm text-[#26807d] hover:underline">
+              <button onClick={() => setForm({ ...form, specifications: [...form.specifications, { key: '', value: '' }] })} className="flex items-center gap-1 text-sm text-signal hover:underline">
                 <Plus size={16} /> 添加
               </button>
             </div>
             {form.specifications.length === 0 && (
-              <p className="text-sm text-gray-400 py-4">暂无规格参数，点击&ldquo;添加&rdquo;添加</p>
+              <p className="text-sm text-steel py-4">暂无规格参数，点击&ldquo;添加&rdquo;添加</p>
             )}
             {form.specifications.map((spec, i) => (
               <div key={i} className="flex gap-2 mb-2">
-                <input value={spec.key} onChange={e => { const s = [...form.specifications]; s[i].key = e.target.value; setForm({ ...form, specifications: s }) }} placeholder="键 (例: 适用车型)" className="flex-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
-                <input value={spec.value} onChange={e => { const s = [...form.specifications]; s[i].value = e.target.value; setForm({ ...form, specifications: s }) }} placeholder="值 (例: HOWO TX Series)" className="flex-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-[#26807d]" />
+                <input value={spec.key} onChange={e => { const s = [...form.specifications]; s[i].key = e.target.value; setForm({ ...form, specifications: s }) }} placeholder="键 (例: 适用车型)" className="flex-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
+                <input value={spec.value} onChange={e => { const s = [...form.specifications]; s[i].value = e.target.value; setForm({ ...form, specifications: s }) }} placeholder="值 (例: HOWO TX Series)" className="flex-1 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-signal" />
                 <button onClick={() => setForm({ ...form, specifications: form.specifications.filter((_, j) => j !== i) })} className="p-2 text-red-500 hover:bg-red-50 rounded"><Trash2 size={16} /></button>
               </div>
             ))}
           </div>
 
           {/* Settings */}
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-panel rounded-md border border-line p-6">
             <h2 className="text-lg font-semibold mb-4">设置</h2>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} className="rounded" />
@@ -160,7 +160,7 @@ export default function PartEdit() {
           </div>
 
           <div className="flex justify-end">
-            <button onClick={handleSave} disabled={saving} className="flex items-center gap-2 px-6 py-2.5 bg-[#26807d] text-white rounded-lg hover:bg-[#1d6b68] transition disabled:opacity-50">
+            <button onClick={handleSave} disabled={saving} className="flex items-center gap-2 px-6 py-2.5 bg-signal text-panel rounded-lg hover:bg-signal-dark transition disabled:opacity-50">
               <Save size={18} /> {saving ? '保存中...' : '保存配件'}
             </button>
           </div>

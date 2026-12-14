@@ -8,7 +8,6 @@ import type { NextRouter } from 'next/router'
 import OurFacilitiesPage from '../pages/about/our-facilities'
 import OurJourneyPage from '../pages/about/our-journey'
 import AboutPage from '../pages/about'
-import SocialResponsibilityPage from '../pages/about/social-responsibility'
 import WhoWeArePage from '../pages/about/who-we-are'
 import ServicePage from '../pages/service'
 import AfterSalesServicePage from '../pages/service/after-sales-service'
@@ -33,13 +32,16 @@ test('about journey and facilities use distinct image-led compositions with one 
   assert.equal(countHeadings(facilities, 1), 1)
   assert.match(journey, /<ol[^>]+aria-label="Development timeline"/)
   assert.match(facilities, /<ul[^>]+aria-label="Manufacturing facilities gallery"/)
-  assert.match(journey, /alt="SINOTRUK development milestone 1"/)
+  assert.match(journey, /alt="Early vehicle workshop in Jinan"/)
+  assert.match(journey, /1930 · The starting point in Jinan/)
+  assert.match(journey, /2020 · A new-generation Huanghe/)
+  assert.equal((journey.match(/Chapter \d{2}/g) ?? []).length, 15)
   assert.match(facilities, /alt="Manufacturing facility: Axle Assy Line"/)
 })
 
 test('about landing and every about route keep one H1 and locally hosted editorial images', () => {
   const landing = render(AboutPage)
-  const routes = [landing, render(WhoWeArePage), render(OurJourneyPage), render(OurFacilitiesPage), render(SocialResponsibilityPage)]
+  const routes = [landing, render(WhoWeArePage), render(OurJourneyPage), render(OurFacilitiesPage)]
 
   for (const markup of routes) {
     assert.equal(countHeadings(markup, 1), 1)

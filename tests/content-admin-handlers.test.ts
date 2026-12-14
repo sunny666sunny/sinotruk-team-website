@@ -22,8 +22,15 @@ test('content source API requires an administrator and creates validated source 
 })
 
 test('content job API returns newest jobs without exposing a write endpoint', async () => {
-  const handler = createContentJobsHandler({ getAdminSession: () => ({ id: 'admin' }), prisma: { contentJob: { findMany: async () => [{ id: 'job-1', status: 'failed' }] } } } as any)
+  const handler = createContentJobsHandler({ getAdminSession: () => ({ id: 'admin' }), prisma: { contentJob: { count: async () => 1, groupBy: async () => [{ status: 'failed', _count: { _all: 1 } }], findMany: async () => [{ id: 'job-1', status: 'failed' }] } } } as any)
   const res = response()
   await handler({ method: 'GET', headers: {}, cookies: {} } as any, res as any)
-  assert.deepEqual(res.payload, { jobs: [{ id: 'job-1', status: 'failed' }] })
+  assert.deepEqual(res.payload, { filter: undefined, total: 1, jobs: [{ id: 'job-1', status: 'failed' }], counts: { failed: 1 } })
+})
+
+test('content job API rejects an invalid status filter', async () => {
+  const handler = createContentJobsHandler({ getAdminSession: () => ({ id: 'admin' }), prisma: {} } as any)
+  const res = response()
+  await handler({ method: 'GET', query: { status: 'nope' }, headers: {}, cookies: {} } as any, res as any)
+  assert.equal(res.statusCode, 400)
 })

@@ -9,8 +9,9 @@ import { PartImageStage } from '@/components/parts/PartImageStage';
 import { SeoHead } from '@/components/seo/SeoHead';
 import { parts, partCategories } from '@/data/parts';
 import { filterParts } from '@/lib/procurement/filter-parts';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
-export default function PartsPage() {
+export default function PartsPage({ settings }: { settings?: PublicSettings } = {}) {
   const router = useRouter();
   const [active, setActive] = useState('engine');
   const [query, setQuery] = useState('');
@@ -110,6 +111,10 @@ export default function PartsPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </>;
+}
+
+export async function getStaticProps() {
+  return { props: { settings: await getPublicSettings() }, revalidate: 300 }
 }

@@ -8,6 +8,7 @@ import type { NextRouter } from 'next/router'
 import VideoPage from '../pages/video'
 import PrivacyPage from '../pages/privacy'
 import TermsPage from '../pages/terms'
+import BackToTop from '../components/layout/BackToTop'
 
 const router = {
   basePath: '', pathname: '/', route: '/', query: {}, asPath: '/',
@@ -36,4 +37,12 @@ test('legal pages render one H1 and a narrow, labelled document article', () => 
   assert.equal((terms.match(/<h1\b/g) ?? []).length, 1)
   assert.match(privacy, /<article[^>]+aria-label="Privacy notice document"/)
   assert.match(terms, /<article[^>]+aria-label="Website terms document"/)
+})
+
+test('公开页面提供可访问的一键置顶按钮', () => {
+  const markup = render(BackToTop)
+
+  assert.match(markup, /aria-label="Back to top"/)
+  assert.match(markup, /pointer-events-none/)
+  assert.match(markup, /opacity-0/)
 })

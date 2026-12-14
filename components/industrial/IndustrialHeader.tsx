@@ -12,7 +12,6 @@ const aboutLinks: MenuLink[] = [
   { name: 'Who We Are', href: '/about/who-we-are' },
   { name: 'Our Journey', href: '/about/our-journey' },
   { name: 'Our Facilities', href: '/about/our-facilities' },
-  { name: 'Social Responsibility', href: '/about/social-responsibility' },
 ]
 
 const serviceLinks: MenuLink[] = [

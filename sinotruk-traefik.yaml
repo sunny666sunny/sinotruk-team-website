@@ -1,0 +1,36 @@
+http:
+  routers:
+    sinotruk-web:
+      rule: 'Host(`sinotrukteam.com`) || Host(`www.sinotrukteam.com`)'
+      entryPoints: [websecure]
+      service: sinotruk-web
+      middlewares: [sinotruk-headers, sinotruk-compress]
+      priority: 200
+      tls:
+        certResolver: letsencrypt
+    sinotruk-ip:
+      rule: 'Host(`31.97.50.167`)'
+      entryPoints: [websecure]
+      service: sinotruk-web
+      middlewares: [sinotruk-headers, sinotruk-compress]
+      priority: 200
+      tls: {}
+  services:
+    sinotruk-web:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:4000
+  middlewares:
+    sinotruk-compress:
+      compress:
+        excludedContentTypes:
+          - text/event-stream
+    sinotruk-headers:
+      headers:
+        frameDeny: true
+        browserXSSFilter: true
+        contentTypeNosniff: true
+        forceSTSHeader: true
+        stsIncludeSubdomains: true
+        stsPreload: true
+        stsSeconds: 31536000

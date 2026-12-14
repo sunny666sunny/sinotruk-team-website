@@ -17,14 +17,16 @@ import { createComparison } from '@/lib/procurement/compare-products';
 import { filterProducts } from '@/lib/procurement/filter-products';
 import type { ProductFilterState } from '@/lib/procurement/types';
 import type { ProcurementProduct } from '@/lib/content/serializers';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
 type Props = {
   category: { id: string; name: string; bannerImage: string };
   subcategory: { id: string; name: string; image: string };
   products: ProcurementProduct[];
+  settings: PublicSettings;
 };
 
-export default function ProductSubcategoryPage({ category, subcategory, products }: Props) {
+export default function ProductSubcategoryPage({ category, subcategory, products, settings }: Props) {
   const path = `/products/${category.id}/${subcategory.id}`;
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [filters, setFilters] = useState<ProductFilterState>({ drive: [], applications: [] });
@@ -100,7 +102,7 @@ export default function ProductSubcategoryPage({ category, subcategory, products
         <CompareTray count={compareIds.length} onClear={() => setCompareIds([])} onCompare={() => setShowComparison(true)} />
         <CompareDialog open={showComparison} onClose={() => setShowComparison(false)} products={products.filter((product) => compareIds.includes(product.id))} />
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
   );
 }

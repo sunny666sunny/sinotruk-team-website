@@ -122,8 +122,24 @@ async function importParts() {
 
 async function importSettings() {
   process.stdout.write('Importing settings...\n')
-  await createIfMissing(prisma.setting, { key: 'site_name' }, { key: 'site_name', value: 'SINOTRUK' })
-  await createIfMissing(prisma.setting, { key: 'site_description' }, { key: 'site_description', value: 'SINOTRUK International Trade' })
+  const defaults = [
+    ['site_name', 'SINOTRUK'],
+    ['site_description', 'SINOTRUK International Trade'],
+    ['contact_phone', '+86-531-85588888'],
+    ['contact_email', 'info@sinotrukteam.com'],
+    ['contact_address', "No. 777 Hua'ao Road, High-tech Zone, Jinan, Shandong, China"],
+    ['social_facebook', ''],
+    ['social_twitter', ''],
+    ['social_linkedin', ''],
+    ['social_youtube', ''],
+    ['social_whatsapp', ''],
+    ['social_wechat', ''],
+    ['seo_site_name', 'SINOTRUK TEAM'],
+    ['seo_site_url', process.env.SITE_URL || ''],
+    ['seo_default_share_image', '/images/products/Heavy-Truck.webp'],
+    ['seo_default_locale', 'en'],
+  ] as const
+  for (const [key, value] of defaults) await createIfMissing(prisma.setting, { key }, { key, value })
   await createIfMissing(prisma.setting, { key: 'database_initialized' }, { key: 'database_initialized', value: new Date().toISOString() })
   process.stdout.write('  Settings imported\n')
 }

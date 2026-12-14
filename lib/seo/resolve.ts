@@ -1,9 +1,7 @@
 import { absoluteUrl, normalizeSiteUrl } from './site-url'
+import { getSeoConfig } from './config'
 import { buildArticleSchema, buildCollectionSchema, buildFaqSchema, buildOrganizationSchema, buildPageSchema, buildProductSchema, buildWebSiteSchema } from './schema'
 import type { ResolvedSeo, SeoInput } from './types'
-
-const SITE_NAME = 'SINOTRUK TEAM'
-const DEFAULT_SHARE_IMAGE = '/images/products/Heavy-Truck.webp'
 
 function nonBlank(value?: string | null): string | undefined {
   const trimmed = value?.trim()
@@ -19,7 +17,7 @@ function truncateDescription(value: string): string {
 function generatedTitle(input: SeoInput): string {
   if (input.path === '/') return 'SINOTRUK Trucks, Parts & Export Solutions'
   const name = input.name.replace(/(?:\s*\|\s*SINOTRUK(?: TEAM)?)+$/i, '').trim()
-  return `${name} | ${SITE_NAME}`
+  return `${name} | ${getSeoConfig().siteName}`
 }
 
 function generatedDescription(input: SeoInput): string {
@@ -72,14 +70,14 @@ function buildBreadcrumbJsonLd(items: NonNullable<SeoInput['breadcrumbs']>, site
   }
 }
 
-export function resolveSeo(input: SeoInput, siteUrl = process.env.SITE_URL): ResolvedSeo {
+export function resolveSeo(input: SeoInput, siteUrl = process.env.SITE_URL || getSeoConfig().siteUrl): ResolvedSeo {
   const baseUrl = normalizeSiteUrl(siteUrl)
   const title = nonBlank(input.override?.title) || generatedTitle(input)
   const description = truncateDescription(nonBlank(input.override?.description) || generatedDescription(input))
   const canonical = absoluteUrl(nonBlank(input.override?.canonical) || input.path, baseUrl)
   const imageValue = nonBlank(input.override?.ogImage) || nonBlank(input.image)
   const schemaImage = imageValue ? absoluteUrl(imageValue, baseUrl) : undefined
-  const image = schemaImage || absoluteUrl(DEFAULT_SHARE_IMAGE, baseUrl)
+  const image = schemaImage || absoluteUrl(getSeoConfig().defaultShareImage, baseUrl)
   const ogTitle = nonBlank(input.override?.ogTitle) || title
   const ogDescription = truncateDescription(nonBlank(input.override?.ogDescription) || description)
   const jsonLd = input.path === '/'

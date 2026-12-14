@@ -13,6 +13,18 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async headers() {
+    // All /images/* are static content synced from the codebase (admin uploads
+    // go to /uploads/* with unique names), so they can be cached long-term.
+    return [
+      {
+        source: '/images/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

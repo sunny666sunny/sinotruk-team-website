@@ -10,12 +10,13 @@ import { getPublishedNews, getPublishedNewsItem, getPublishedProducts } from '@/
 import { getNewsCategory, getNewsSourceLabel } from '@/lib/content/news-presentation'
 import { SeoHead } from '@/components/seo/SeoHead'
 import { parseEditorialContent } from '@/lib/content/editorial-content'
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
 type RelatedProduct = Pick<Product, 'id' | 'name' | 'category' | 'subcategory' | 'image'>
-type NewsDetailProps = { item: NewsItem; previous: NewsItem | null; next: NewsItem | null; related: NewsItem[]; relatedProducts: RelatedProduct[] }
+type NewsDetailProps = { item: NewsItem; previous: NewsItem | null; next: NewsItem | null; related: NewsItem[]; relatedProducts: RelatedProduct[]; settings?: PublicSettings }
 const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 
-export default function NewsDetailPage({ item, previous, next, related, relatedProducts }: NewsDetailProps) {
+export default function NewsDetailPage({ item, previous, next, related, relatedProducts, settings }: NewsDetailProps) {
   const sourceLabel = getNewsSourceLabel(item)
   const blocks = parseEditorialContent(item.content)
 
@@ -62,7 +63,7 @@ export default function NewsDetailPage({ item, previous, next, related, relatedP
 
       <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8"><Link href="/news" className="industrial-home-text-link"><ArrowLeft /> Back to all articles</Link></div>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </div>
 }
 
@@ -70,10 +71,10 @@ export const getStaticPaths: GetStaticPaths = async () => ({ paths: (await getPu
 
 export const getStaticProps: GetStaticProps<NewsDetailProps> = async ({ params }) => {
   const slug = String(params?.slug || '')
-  const [item, items, products] = await Promise.all([getPublishedNewsItem(slug), getPublishedNews(), getPublishedProducts()])
+  const [item, items, products, settings] = await Promise.all([getPublishedNewsItem(slug), getPublishedNews(), getPublishedProducts(), getPublicSettings()])
   if (!item) return { notFound: true }
   const index = items.findIndex((candidate) => candidate.slug === item.slug)
   const terms = `${item.title} ${item.excerpt} ${item.content} ${item.category || ''}`.toLowerCase()
   const relatedProducts = products.filter((product) => [product.name, product.category, product.subcategory].some((value) => terms.includes(value.replaceAll('-', ' ').toLowerCase()))).slice(0, 3).map(({ id, name, category, subcategory, image }) => ({ id, name, category, subcategory, image }))
-  return { props: { item, previous: index > 0 ? items[index - 1] : null, next: index < items.length - 1 ? items[index + 1] : null, related: items.filter((candidate) => candidate.slug !== item.slug && getNewsCategory(candidate) === getNewsCategory(item)).slice(0, 3), relatedProducts } }
+  return { props: { item, previous: index > 0 ? items[index - 1] : null, next: index < items.length - 1 ? items[index + 1] : null, related: items.filter((candidate) => candidate.slug !== item.slug && getNewsCategory(candidate) === getNewsCategory(item)).slice(0, 3), relatedProducts, settings } }
 }

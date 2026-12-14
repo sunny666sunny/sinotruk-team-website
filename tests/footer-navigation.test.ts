@@ -5,10 +5,11 @@ import test from 'node:test'
 test('footer maps the existing About, Products, Parts and Service navigation groups', async () => {
   const source = await readFile(new URL('../components/industrial/IndustrialFooter.tsx', import.meta.url), 'utf8')
 
-  for (const label of ['ABOUT US', 'Who We Are', 'Our Journey', 'Our Facilities', 'Social Responsibility', 'PRODUCTS', 'PARTS', 'SERVICE', 'After-sales Service', 'Service Broadcast', 'Maintenance Manual', 'Video']) {
+  for (const label of ['ABOUT US', 'Who We Are', 'Our Journey', 'Our Facilities', 'PRODUCTS', 'PARTS', 'SERVICE', 'After-sales Service', 'Service Broadcast', 'Maintenance Manual', 'Video']) {
     assert.match(source, new RegExp(label.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')))
   }
 
+  assert.doesNotMatch(source, /Social Responsibility/)
   assert.doesNotMatch(source, /Global Headquarters/)
   assert.doesNotMatch(source, /Global Presence/)
   assert.match(source, /productCategories\.map/)
@@ -20,5 +21,5 @@ test('footer maps the existing About, Products, Parts and Service navigation gro
 test('public footer remains a thin industrial shell wrapper', async () => {
   const source = await readFile(new URL('../components/layout/Footer.tsx', import.meta.url), 'utf8')
 
-  assert.match(source, /<IndustrialFooter \/>/)
+  assert.match(source, /<IndustrialFooter settings=\{settings\} \/>/)
 })

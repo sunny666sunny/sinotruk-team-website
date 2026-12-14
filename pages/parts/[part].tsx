@@ -6,10 +6,11 @@ import Footer from '@/components/layout/Footer';
 import { PartImageStage } from '@/components/parts/PartImageStage';
 import { getPartById, parts } from '@/data/parts';
 import { SeoHead } from '@/components/seo/SeoHead';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
 const categoryNames: Record<string, string> = { engine: 'Engine', gearbox: 'Gearbox', axle: 'Axle', chassis: 'Chassis', 'cabin-body': 'Cabin & Body', other: 'Other' };
 
-export default function PartDetailPage() {
+export default function PartDetailPage({ settings }: { settings?: PublicSettings } = {}) {
   const router = useRouter();
   const { part } = router.query as { part: string };
   const partData = part ? getPartById(part) : undefined;
@@ -88,9 +89,9 @@ export default function PartDetailPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </>;
 }
 
 export async function getStaticPaths() { return { paths: parts.map((part) => ({ params: { part: part.id } })), fallback: false }; }
-export async function getStaticProps() { return { props: {} }; }
+export async function getStaticProps() { return { props: { settings: await getPublicSettings() }, revalidate: 300 }; }

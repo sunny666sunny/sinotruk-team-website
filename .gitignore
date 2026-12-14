@@ -35,3 +35,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local databases & secrets
+admin.db
+*.secret
+
+# backups & archives
+*.tar.gz
+*.orig
+
+# local build/dev artifacts
+.next-*/
+.codex-local-dev-*.log
+
+# uploaded media
+public/uploads/

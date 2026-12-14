@@ -48,6 +48,25 @@ export async function getPublishedCategory(id: string) {
   }
 }
 
+/** 返回新闻分类名列表：分类表中启用分类 + 已发布新闻实际使用的分类（并集）。 */
+export async function getNewsCategoryNames(): Promise<string[]> {
+  const [dbCategories, used] = await Promise.all([
+    prisma.newsCategory.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+      select: { name: true },
+    }),
+    prisma.news.findMany({
+      where: { isPublished: true, category: { not: null } },
+      distinct: ['category'],
+      select: { category: true },
+    }),
+  ])
+  const names = dbCategories.map((row) => row.name)
+  for (const row of used) if (row.category && !names.includes(row.category)) names.push(row.category)
+  return names
+}
+
 export async function getPublishedNews(): Promise<NewsItem[]> {
   const rows = await prisma.news.findMany({ where: { isPublished: true }, orderBy: { date: 'desc' } })
   return rows.map((row) => ({

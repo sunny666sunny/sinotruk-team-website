@@ -18,6 +18,9 @@ import AfterSalesServicePage from '../pages/service/after-sales-service'
 import VideoPage from '../pages/video'
 import ShortlistPage from '../pages/shortlist'
 
+const TEST_SITE_URL = 'https://sinotrukteam.com'
+process.env.SITE_URL = TEST_SITE_URL
+
 const router = {
   basePath: '', pathname: '/products', route: '/products', query: {}, asPath: '/products?drive=6x4',
   push: async () => true, replace: async () => true, reload: () => undefined, back: () => undefined, forward: () => undefined,
@@ -68,7 +71,7 @@ test('published catalogue CollectionPage URLs equal the actual product static pa
   const schemas = head.filter((item) => item.type === 'script' && item.props.type === 'application/ld+json').map((item) => JSON.parse(item.props.dangerouslySetInnerHTML.__html))
   const collection = schemas.find((item) => item['@type'] === 'CollectionPage')
   const collectionUrls = collection.mainEntity.itemListElement.map((item: { url: string }) => item.url).sort()
-  const routeUrls = productPaths.paths.map(({ params }: any) => absoluteUrl(`/products/${params.category}/${params.subcategory}/${params.product}`)).sort()
+  const routeUrls = productPaths.paths.map(({ params }: any) => absoluteUrl(`/products/${params.category}/${params.subcategory}/${params.product}`, process.env.SITE_URL)).sort()
 
   assert.deepEqual(collectionUrls, routeUrls)
 })
@@ -147,7 +150,7 @@ test('app fallback and page SEO resolve to one final canonical through Next head
   const canonicals = head.filter((item) => item.type === 'link' && item.props.rel === 'canonical')
 
   assert.equal(canonicals.length, 1)
-  assert.equal(canonicals[0].props.href, absoluteUrl('/products'))
+  assert.equal(canonicals[0].props.href, absoluteUrl('/products', process.env.SITE_URL))
 })
 
 test('social metadata falls back to a real site image without adding it to JSON-LD', () => {
@@ -186,7 +189,7 @@ test('actual about, service, video and shortlist heads emit complete unified met
     assert.ok(head.find((item) => item.type === 'title')?.props.children)
     assert.ok(get('meta', 'name', 'description')?.props.content)
     assert.equal(canonicals.length, 1)
-    assert.equal(canonicals[0].props.href, absoluteUrl(path))
+    assert.equal(canonicals[0].props.href, absoluteUrl(path, TEST_SITE_URL))
     assert.equal(get('meta', 'name', 'robots')?.props.content, robots)
     for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image']) assert.ok(get('meta', 'property', property)?.props.content)
     for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) assert.ok(get('meta', 'name', name)?.props.content)

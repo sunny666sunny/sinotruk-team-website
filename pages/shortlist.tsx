@@ -9,8 +9,9 @@ import { parts } from '@/data/parts';
 import { readShortlist, removeFromShortlist, saveShortlist } from '@/lib/procurement/shortlist';
 import { resolveShortlist } from '@/lib/procurement/resolve-shortlist';
 import { SeoHead } from '@/components/seo/SeoHead';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
-export default function ShortlistPage() {
+export default function ShortlistPage({ settings }: { settings?: PublicSettings }) {
   const [ids, setIds] = useState<string[]>([]);
   useEffect(() => setIds(readShortlist()), []);
   const selected = resolveShortlist(ids, allProducts, parts);
@@ -46,6 +47,7 @@ export default function ShortlistPage() {
                 </article>;
               })}
             </div>
+
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--industrial-accent)] px-6 text-xs font-bold uppercase tracking-[0.08em] text-[#081113]">Continue to RFQ <FileText aria-hidden="true" className="h-4 w-4" /></Link>
               <Link href="/products" className="inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--industrial-line)] px-6 text-xs font-bold uppercase tracking-[0.08em] text-[var(--industrial-text)]">Browse products <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
@@ -63,6 +65,10 @@ export default function ShortlistPage() {
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </div>;
+}
+
+export async function getStaticProps() {
+  return { props: { settings: await getPublicSettings() }, revalidate: 300 }
 }

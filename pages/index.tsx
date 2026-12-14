@@ -17,10 +17,11 @@ import { productCategories } from '@/data/siteConfig'
 import type { NewsItem } from '@/data/news'
 import type { ProcurementProduct } from '@/lib/content/serializers'
 import { getPublishedNews, getPublishedProducts } from '@/lib/content/repository'
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
-type HomeProps = { news: NewsItem[]; products: ProcurementProduct[] }
+type HomeProps = { news: NewsItem[]; products: ProcurementProduct[]; settings: PublicSettings }
 
-export default function Home({ news, products }: HomeProps) {
+export default function Home({ news, products, settings }: HomeProps) {
   const featuredProducts = products.slice(0, 6)
 
   return (
@@ -42,15 +43,16 @@ export default function Home({ news, products }: HomeProps) {
         <FinalRfqSection />
       </main>
 
-      <Footer />
+      <Footer settings={settings} />
     </div>
   )
 }
 
 export async function getStaticProps() {
-  const [publishedNews, products] = await Promise.all([
+  const [publishedNews, products, settings] = await Promise.all([
     getPublishedNews(),
     getPublishedProducts(),
+    getPublicSettings(),
   ])
-  return { props: { news: publishedNews.slice(0, 4), products }, revalidate: 300 }
+  return { props: { news: publishedNews.slice(0, 4), products, settings }, revalidate: 300 }
 }

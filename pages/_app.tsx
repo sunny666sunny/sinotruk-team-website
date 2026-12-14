@@ -9,6 +9,7 @@ import type { AppProps } from "next/app";
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { absoluteUrl } from '@/lib/seo/site-url';
+import BackToTop from '@/components/layout/BackToTop';
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -16,5 +17,5 @@ export default function App({ Component, pageProps }: AppProps) {
   const isAdminRoute = router.pathname.startsWith('/admin');
   const page = <Component {...pageProps} />;
 
-  return <><Head><link key="canonical" rel="canonical" href={absoluteUrl(path)} /><meta property="og:site_name" content="SINOTRUK TEAM" /></Head>{isAdminRoute ? page : <div className="industrial-site">{page}</div>}</>;
+  return <><Head><link key="canonical" rel="canonical" href={absoluteUrl(path)} /><meta property="og:site_name" content="SINOTRUK TEAM" /></Head>{isAdminRoute ? page : <div className="industrial-site">{page}<BackToTop /></div>}</>;
 }

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, AtSign, Globe, Hash, MessageCircle } from 'lucide-react'
 import { partCategories, productCategories, siteConfig } from '@/data/siteConfig'
+import type { PublicSettings } from '@/lib/site-settings'
 
 type FooterLink = { name: string; href: string }
 
@@ -9,7 +10,6 @@ const aboutLinks: FooterLink[] = [
   { name: 'Who We Are', href: '/about/who-we-are' },
   { name: 'Our Journey', href: '/about/our-journey' },
   { name: 'Our Facilities', href: '/about/our-facilities' },
-  { name: 'Social Responsibility', href: '/about/social-responsibility' },
 ]
 
 const serviceLinks: FooterLink[] = [
@@ -18,7 +18,25 @@ const serviceLinks: FooterLink[] = [
   { name: 'Maintenance Manual', href: '/service/maintenance-manual' },
 ]
 
-export function IndustrialFooter() {
+const SOCIAL_ICONS = [
+  { key: 'facebook', label: 'Facebook', Icon: Globe },
+  { key: 'twitter', label: 'Twitter', Icon: Hash },
+  { key: 'linkedin', label: 'LinkedIn', Icon: Globe },
+  { key: 'youtube', label: 'YouTube', Icon: AtSign },
+  { key: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle },
+  { key: 'wechat', label: 'WeChat', Icon: AtSign },
+] as const
+
+type SocialKey = (typeof SOCIAL_ICONS)[number]['key']
+
+export function IndustrialFooter({ settings }: { settings?: PublicSettings }) {
+  const contact = settings?.contact
+  const phone = contact?.phone || siteConfig.contactInfo.phone
+  const email = contact?.email || siteConfig.contactInfo.email
+  const address = contact?.address || siteConfig.contactInfo.address
+  const social = settings?.social
+  const links = social ? SOCIAL_ICONS.filter(({ key }) => social[key as SocialKey]).map(({ key, label, Icon }) => ({ href: social[key as SocialKey], label, Icon })) : []
+
   return (
     <footer className="border-t border-[var(--industrial-line)] bg-[var(--industrial-bg)] text-[var(--industrial-text)]">
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
@@ -26,11 +44,11 @@ export function IndustrialFooter() {
           <div>
             <Image src="/images/logo-cnhtc.webp" alt="SINOTRUK TEAM" width={800} height={795} className="h-12 w-auto brightness-0 invert" />
             <address className="mt-7 max-w-sm not-italic text-sm leading-7 text-[var(--industrial-muted)]">
-              {siteConfig.contactInfo.address}
+              {address}
               <br />
-              <a href={`tel:${siteConfig.contactInfo.phone.replace(/[^+\d]/g, '')}`} className="hover:text-[var(--industrial-accent)]">{siteConfig.contactInfo.phone}</a>
+              <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="hover:text-[var(--industrial-accent)]">{phone}</a>
               <br />
-              <a href={`mailto:${siteConfig.contactInfo.email}`} className="hover:text-[var(--industrial-accent)]">{siteConfig.contactInfo.email}</a>
+              <a href={`mailto:${email}`} className="hover:text-[var(--industrial-accent)]">{email}</a>
             </address>
             <Link href="/contact" className="mt-8 inline-flex min-h-11 items-center gap-3 bg-[var(--industrial-accent)] px-5 text-xs font-bold uppercase tracking-[0.08em] text-[#081113] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--industrial-text)]">
               Request Quote
@@ -54,8 +72,13 @@ export function IndustrialFooter() {
         </div>
 
         <div className="flex flex-col gap-5 pt-6 text-xs text-[var(--industrial-muted)] md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} SINOTRUK TEAM. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <p>© {new Date().getFullYear()} {settings?.siteName || 'SINOTRUK TEAM'}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {links.length > 0 && (
+              <span className="flex items-center gap-4">
+                {links.map(({ href, label, Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--industrial-line)] hover:border-[var(--industrial-accent)] hover:text-[var(--industrial-accent)]"><Icon aria-hidden="true" className="h-4 w-4" /></a>)}
+              </span>
+            )}
             <Link href="/privacy" className="hover:text-[var(--industrial-accent)]">Privacy</Link>
             <Link href="/terms" className="hover:text-[var(--industrial-accent)]">Terms</Link>
             <Link href="/sitemap.xml" className="hover:text-[var(--industrial-accent)]">Sitemap</Link>

@@ -6,15 +6,17 @@ import type { ProcurementProduct } from '@/lib/content/serializers'
 import { getPublishedProduct, getPublishedProducts } from '@/lib/content/repository'
 import { SeoHead } from '@/components/seo/SeoHead'
 import { generateProductDetailContent } from '@/lib/product-detail/generate'
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
 interface ProductDetailPageProps {
   product: ProcurementProduct | null
   seoTitle: string
   seoDescription: string
   canonicalPath?: string
+  settings?: PublicSettings
 }
 
-export default function ProductDetailPage({ product, seoTitle, seoDescription, canonicalPath }: ProductDetailPageProps) {
+export default function ProductDetailPage({ product, seoTitle, seoDescription, canonicalPath, settings }: ProductDetailPageProps) {
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col">
@@ -25,7 +27,7 @@ export default function ProductDetailPage({ product, seoTitle, seoDescription, c
             <p className="text-xl text-gray-600">Product not found</p>
           </div>
         </main>
-        <Footer />
+        <Footer settings={settings} />
       </div>
     )
   }
@@ -46,7 +48,7 @@ export default function ProductDetailPage({ product, seoTitle, seoDescription, c
         <ProductDetail product={product} />
       </main>
 
-      <Footer />
+      <Footer settings={settings} />
     </div>
   )
 }
@@ -68,7 +70,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps<ProductDetailPageProps> = async ({ params }) => {
   const productId = params?.product as string
-  const [product, products] = await Promise.all([getPublishedProduct(productId), getPublishedProducts()])
+  const [product, products, settings] = await Promise.all([getPublishedProduct(productId), getPublishedProducts(), getPublicSettings()])
   const matchingProducts = product ? products.filter((item) => item.name === product.name) : []
   const exactConfigurationMatches = product
     ? matchingProducts.filter((item) => JSON.stringify(item.specifications) === JSON.stringify(product.specifications))
@@ -86,6 +88,7 @@ export const getStaticProps: GetStaticProps<ProductDetailPageProps> = async ({ p
       canonicalPath,
       seoTitle: product ? `${product.name}${recordLabel ? ` — ${recordLabel}` : ''} | SINOTRUK TEAM` : 'Product not found | SINOTRUK TEAM',
       seoDescription: product ? `${product.name}${recordLabel ? ` — ${recordLabel}` : ''}: ${product.description}` : 'The requested product could not be found.',
+      settings,
     },
   }
 }

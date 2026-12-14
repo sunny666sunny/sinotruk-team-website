@@ -7,6 +7,13 @@ export const NEWS_CATEGORIES = [
 
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number]
 
+/** 将任意分类值规范化为已知分类之一（默认预设分类）；空值或非法值返回 null（未分类）。 */
+export function normalizeNewsCategory(category: unknown, knownNames: readonly string[] = NEWS_CATEGORIES): string | null {
+  if (typeof category !== 'string') return null
+  const value = category.trim()
+  return knownNames.includes(value) ? value : null
+}
+
 type CategoryInput = { title: string; category?: string | null }
 type SourceInput = { sourceUrl?: string | null; sourceTitle?: string | null }
 

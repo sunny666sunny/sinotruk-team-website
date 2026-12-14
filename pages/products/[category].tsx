@@ -17,6 +17,7 @@ import { createComparison } from '@/lib/procurement/compare-products';
 import { filterProducts } from '@/lib/procurement/filter-products';
 import type { ProductFilterState } from '@/lib/procurement/types';
 import type { ProcurementProduct } from '@/lib/content/serializers';
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings';
 
 type Props = {
   category: {
@@ -33,9 +34,10 @@ type Props = {
     subcategories: { id: string; name: string }[];
   };
   products: ProcurementProduct[];
+  settings: PublicSettings;
 };
 
-export default function ProductCategoryPage({ category, products }: Props) {
+export default function ProductCategoryPage({ category, products, settings }: Props) {
   const path = `/products/${category.id}`;
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [filters, setFilters] = useState<ProductFilterState>({ drive: [], applications: [] });
@@ -152,7 +154,7 @@ export default function ProductCategoryPage({ category, products }: Props) {
         <CompareTray count={compareIds.length} onClear={() => setCompareIds([])} onCompare={() => setShowComparison(true)} />
         <CompareDialog open={showComparison} onClose={() => setShowComparison(false)} products={products.filter((product) => compareIds.includes(product.id))} />
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
   );
 }
@@ -164,6 +166,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }: { params: { category: string } }) {
   const category = productCategories.find((item) => item.id === params.category);
   if (!category) return { notFound: true };
+  const settings = await getPublicSettings();
   return {
     props: {
       category: {
@@ -180,6 +183,7 @@ export async function getStaticProps({ params }: { params: { category: string } 
         subcategories: category.subcategories.map((subcategory) => ({ id: subcategory.id, name: subcategory.name })),
       },
       products: getProductsByCategory(category.id).map(toCatalogueProduct),
+      settings,
     },
   };
 }

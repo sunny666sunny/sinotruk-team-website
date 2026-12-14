@@ -4,6 +4,7 @@ import { SiteImage } from '@/components/SiteImage'
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
 import { SeoHead } from '@/components/seo/SeoHead'
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
 const mediaTopics = [
   { title: 'HOWO TX Tipper', image: '/images/products/Howo-TX-8x4-Tipper-Truck-1.webp', href: '/products/heavy-truck', note: 'Heavy-truck catalogue' },
@@ -14,7 +15,7 @@ const mediaTopics = [
   { title: 'New Energy Vehicle', image: '/images/products/New-Energy-Vehicle.webp', href: '/products/new-energy-vehicle', note: 'Vehicle range' },
 ]
 
-export default function VideoPage() {
+export default function VideoPage({ settings }: { settings?: PublicSettings }) {
   return <div className="industrial-page flex min-h-screen flex-col">
     <SeoHead input={{ path: '/video', pageType: 'website', name: 'Video and Product Media', description: 'Explore commercial truck product imagery and request available media for a vehicle range.', image: '/images/reference/banner-ser.webp' }} />
     <Header />
@@ -36,6 +37,10 @@ export default function VideoPage() {
         <div className="mt-12 flex flex-wrap gap-5"><Link href="/contact" className="industrial-home-text-link">Request available media <ArrowRight /></Link><Link href="/products" className="industrial-home-text-link">Browse all products <ArrowRight /></Link></div>
       </section>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </div>
+}
+
+export async function getStaticProps() {
+  return { props: { settings: await getPublicSettings() }, revalidate: 300 }
 }

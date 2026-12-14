@@ -8,11 +8,14 @@ import { SHORTLIST_KEY } from '@/lib/procurement/shortlist'
 import { SeoHead } from '@/components/seo/SeoHead'
 import PageHero from '@/components/layout/PageHero'
 import { getPublishedParts, getPublishedProducts } from '@/lib/content/repository'
+import { getStaticPageData, staticPageDefaults, type StaticPageData } from '@/lib/content/static-page-data'
+import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
 const fieldClassName = 'mt-2 min-h-12 w-full min-w-0 border border-[var(--industrial-line)] bg-[var(--industrial-panel)] px-4 text-[var(--industrial-text)] outline-none transition placeholder:text-[var(--industrial-muted)] focus:border-[var(--industrial-accent)] focus:ring-2 focus:ring-[var(--industrial-accent)]/25'
 const labelClassName = 'min-w-0 text-sm font-semibold text-[var(--industrial-text)]'
 
-export default function ContactPage({ publishedSelectionIds }: { publishedSelectionIds: string[] }) {
+export default function ContactPage({ publishedSelectionIds, data, settings }: { publishedSelectionIds: string[]; data?: StaticPageData; settings?: PublicSettings }) {
+  const hero = data?.hero ?? staticPageDefaults.contact.hero
   const router = useRouter()
   const [formData, setFormData] = useState({
     name: '', phone: '', email: '', country: '', message: '', selections: [] as string[], quantity: '', useCase: '', destinationPort: '', consent: false,
@@ -73,10 +76,10 @@ export default function ContactPage({ publishedSelectionIds }: { publishedSelect
   }
 
   return <>
-    <SeoHead input={{ path: '/contact', pageType: 'website', name: 'Request a Truck or Parts RFQ', description: 'Send your truck or parts requirements, shortlisted items, destination details and compatibility information to SINOTRUK TEAM.' }} />
+    <SeoHead input={data?.seo ?? { path: '/contact', pageType: 'website', name: 'Request a Truck or Parts RFQ', description: 'Send your truck or parts requirements, shortlisted items, destination details and compatibility information to SINOTRUK TEAM.' }} />
     <Header />
     <main id="main" className="industrial-page pt-16 lg:pt-[72px]">
-      <PageHero eyebrow="Procurement enquiry" title="Prepare a clear truck or parts RFQ." description="Tell us what you need, where it will operate and where it needs to go. We will review suitable configurations or compatibility questions." image="/images/reference/banner-ser.webp" />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} description={hero.description} image={hero.image} />
       <section className="border-b border-[var(--industrial-line)] bg-[var(--industrial-bg)]">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8 lg:py-16">
           <form onSubmit={handleSubmit} aria-describedby="rfq-form-help" className="min-w-0 border border-[var(--industrial-line)] bg-[var(--industrial-surface)] p-5 sm:p-8">
@@ -125,11 +128,13 @@ export default function ContactPage({ publishedSelectionIds }: { publishedSelect
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer settings={settings} />
   </>
 }
 
 export async function getStaticProps() {
-  const [products, parts] = await Promise.all([getPublishedProducts(), getPublishedParts()])
-  return { props: { publishedSelectionIds: [...products, ...parts].map((item) => item.id) }, revalidate: 300 }
+  const [products, parts, data, settings] = await Promise.all([
+    getPublishedProducts(), getPublishedParts(), getStaticPageData('contact'), getPublicSettings(),
+  ])
+  return { props: { publishedSelectionIds: [...products, ...parts].map((item) => item.id), data, settings }, revalidate: 300 }
 }
