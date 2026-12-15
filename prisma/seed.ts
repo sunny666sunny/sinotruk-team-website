@@ -132,7 +132,7 @@ async function importSettings() {
     ['social_twitter', ''],
     ['social_linkedin', ''],
     ['social_youtube', ''],
-    ['social_whatsapp', ''],
+    ['social_whatsapp', 'https://wa.me/8617610960362'],
     ['social_wechat', ''],
     ['seo_site_name', 'SINOTRUK TEAM'],
     ['seo_site_url', process.env.SITE_URL || ''],

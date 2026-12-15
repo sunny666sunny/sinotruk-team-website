@@ -22,7 +22,7 @@ const journeyImages = [
 ];
 
 export default function OurJourneyPage({ data, settings }: { data?: StaticPageData; settings?: PublicSettings }) {
-  return <AboutPageLayout title="Our Journey" description="A visual timeline of product and manufacturing development." path="/about/our-journey" seo={data?.seo} hero={data?.hero ?? staticPageDefaults['about/our-journey'].hero} blocks={data?.blocks} settings={settings} gallery={journeyImages}><section className="max-w-3xl"><h2 className="text-3xl font-extrabold text-[var(--color-ink)]">中国重汽的发展历程</h2></section></AboutPageLayout>;
+  return <AboutPageLayout title="Our Journey" description="A visual timeline of product and manufacturing development." path="/about/our-journey" seo={data?.seo} hero={data?.hero ?? staticPageDefaults['about/our-journey'].hero} blocks={data?.blocks} settings={settings} gallery={journeyImages}><section className="max-w-3xl"><h2 className="text-3xl font-extrabold text-[var(--color-ink)]">The development journey of SINOTRUK</h2></section></AboutPageLayout>;
 }
 
 export const getStaticProps: GetStaticProps<{ data: StaticPageData; settings: PublicSettings }> = async () => {

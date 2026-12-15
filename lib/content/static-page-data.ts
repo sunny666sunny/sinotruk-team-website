@@ -58,23 +58,23 @@ export const staticPageDefaults: Record<string, StaticPageDefault> = {
     seo: { pageType: 'website', name: 'Privacy Notice', description: 'How SINOTRUK TEAM handles information submitted through product, parts and RFQ enquiries.' },
   },
   'about/who-we-are': {
-    hero: { eyebrow: 'About / Who We Are', title: '中国重汽简介', description: '了解中国重型汽车集团的发展历程、商用车品牌、研发制造能力与全球市场布局。', image: '/images/reference/banner-about-1.webp' },
+    hero: { eyebrow: 'About / Who We Are', title: 'Who We Are', description: 'SINOTRUK company profile: heritage since 1930, HOWO, SITRAK and Huanghe brands, R&D and manufacturing capabilities, and global market reach.', image: '/images/reference/banner-about-1.webp' },
     blocks: [
-      { type: 'heading', text: '中国重汽简介' },
-      { type: 'paragraph', text: '中国重型汽车集团有限公司，简称中国重汽，前身为始建于1930年的济南汽车制造总厂，是中国重型汽车工业的重要开创者。1960年，黄河牌JN150八吨载货汽车试制成功，开启了中国自主生产重型汽车的历史篇章。' },
-      { type: 'paragraph', text: '中国重汽长期专注于商用车研发、制造与销售，产品覆盖重型卡车、轻型商用车、专用车及相关总成和零部件。黄河、汕德卡、豪沃等品牌构成其商用车产品体系，服务物流运输、工程建设、城市作业和专业运输等应用场景。' },
-      { type: 'paragraph', text: '在技术发展方面，中国重汽于1983年引进奥地利斯太尔重型汽车制造技术；2004年推出HOWO重卡；2013年汕德卡系列正式上市；2020年发布新一代黄河重卡。持续的产品开发推动了其在整车、发动机、变速箱、车桥、材料工艺与试验检测等领域的能力建设。' },
-      { type: 'paragraph', text: '中国重汽拥有国家认定企业技术中心、国家重型汽车工程技术研究中心和国家重型汽车质量监督检验检测中心等研发检测平台。其产品出口至110多个国家和地区，面向全球商用车市场持续推进产品、制造与服务能力建设。' },
-      { type: 'image', src: '/images/reference/about-SINOTRUK.webp', alt: '中国重汽商用车制造基地' },
+      { type: 'heading', text: 'About SINOTRUK' },
+      { type: 'paragraph', text: "China National Heavy Duty Truck Group Co., Ltd. (SINOTRUK) traces its roots to the Jinan Automobile Works founded in 1930 and stands as a pioneer of China's heavy-duty truck industry. In 1960 the Huanghe JN150 eight-ton truck completed development, opening the era of independently produced heavy trucks in China." },
+      { type: 'paragraph', text: 'SINOTRUK focuses on the R&D, manufacturing and sale of commercial vehicles, covering heavy trucks, light commercial vehicles, special vehicles and key powertrain components. The Huanghe, SITRAK and HOWO brands form its commercial-vehicle product range, serving logistics, construction, urban operations and specialized transport applications worldwide.' },
+      { type: 'paragraph', text: 'Key milestones include the 1983 introduction of Steyr heavy-truck technology from Austria, the launch of the HOWO series in 2004, the SITRAK series in 2013, and the new-generation Huanghe truck in 2020. Continuous product development has built capability across complete vehicles, engines, gearboxes, axles, materials and testing.' },
+      { type: 'paragraph', text: 'Backed by a national enterprise technology center, a national heavy-truck engineering research center and a national heavy-truck quality inspection center, SINOTRUK exports to more than 110 countries and regions and keeps expanding its product, manufacturing and service capabilities for the global commercial-vehicle market.' },
+      { type: 'image', src: '/images/reference/about-SINOTRUK.webp', alt: 'SINOTRUK commercial vehicle manufacturing base' },
     ],
-    seo: { pageType: 'website', name: '中国重汽简介｜SINOTRUK重卡、豪沃HOWO、汕德卡SITRAK与黄河品牌', description: '中国重汽简介：了解中国重型汽车集团的发展历程、黄河JN150、豪沃HOWO、汕德卡SITRAK等商用车品牌，以及重卡研发制造、试验检测和全球市场布局。' },
+    seo: { pageType: 'website', name: 'SINOTRUK Company Profile | HOWO, SITRAK & Huanghe Trucks', description: "SINOTRUK company profile: China's heavy-truck pioneer since 1930, maker of HOWO, SITRAK and Huanghe trucks, exporting commercial vehicles to 110+ countries." },
   },
   'about/our-journey': {
     hero: { eyebrow: 'About / Our Journey', title: 'Our Journey', description: 'A visual timeline of SINOTRUK development.', image: '/images/reference/banner-about-1.webp' },
     blocks: [
-      { type: 'heading', text: '中国重汽的发展历程' },
+      { type: 'heading', text: 'The development journey of SINOTRUK' },
     ],
-    seo: { pageType: 'website', name: '中国重汽发展历程', description: '查看中国重汽从早期济南汽车制造到黄河、斯太尔、HOWO、汕德卡与新一代黄河重卡的发展历程。' },
+    seo: { pageType: 'website', name: 'SINOTRUK Development Journey | Huanghe, Steyr, HOWO & SITRAK', description: 'Follow the SINOTRUK development journey from early Jinan automobile manufacturing to the Huanghe JN150, Steyr technology, HOWO, SITRAK and the new-generation Huanghe truck.' },
   },
   'about/our-facilities': {
     hero: { eyebrow: 'About / Our Facilities', title: 'Our Facilities', description: 'A visual look at assembly, manufacturing, inspection and testing operations.', image: '/images/reference/banner-about-1.webp' },

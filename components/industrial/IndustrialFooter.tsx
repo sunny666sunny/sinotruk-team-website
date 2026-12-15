@@ -76,7 +76,19 @@ export function IndustrialFooter({ settings }: { settings?: PublicSettings }) {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {links.length > 0 && (
               <span className="flex items-center gap-4">
-                {links.map(({ href, label, Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--industrial-line)] hover:border-[var(--industrial-accent)] hover:text-[var(--industrial-accent)]"><Icon aria-hidden="true" className="h-4 w-4" /></a>)}
+                {links.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    onClick={label === 'WhatsApp' ? () => {
+                      fetch('/api/whatsapp-notify', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: window.location.pathname }) }).catch(() => {})
+                    } : undefined}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--industrial-line)] hover:border-[var(--industrial-accent)] hover:text-[var(--industrial-accent)]"
+                  ><Icon aria-hidden="true" className="h-4 w-4" /></a>
+                ))}
               </span>
             )}
             <Link href="/privacy" className="hover:text-[var(--industrial-accent)]">Privacy</Link>
