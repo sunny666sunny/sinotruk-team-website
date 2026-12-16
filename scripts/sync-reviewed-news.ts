@@ -31,7 +31,7 @@ async function main() {
     prisma.product.count(),
     prisma.part.count(),
   ])
-  if (newsCount !== 14 || productCount !== 60 || partCount !== 60) {
+  if (newsCount !== result.reviewedNews || productCount !== 60 || partCount !== 60) {
     throw new Error(`同步后数量异常：news=${newsCount}, products=${productCount}, parts=${partCount}`)
   }
   await prisma.setting.upsert({
