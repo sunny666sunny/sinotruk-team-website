@@ -107,6 +107,146 @@ const corrections = {
       "/images/products/3-Low-Bed-Semi-Trailer-6.jpg",
       "/images/products/3-Low-Bed-Semi-Trailer-7.jpg"
     ]
+  },
+  "sinotruck-skeletal-container-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Skeletal container semi-trailer",
+      "Overall dimensions": "12,380 × 2,500 × 1,500 mm",
+      "Payload capacity": "40 t",
+      "Axle": "3 × 13 t",
+      "Tyre": "12R22.5 (10+1)",
+      "Rim": "9.0-22.5",
+      "Suspension": "Mechanical suspension",
+      "Main beam": "T700/Q345 steel",
+      "Twist lock": "12 units"
+    },
+    "image": "/images/products/Skeletal-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Skeletal-Semi-Trailer-1.jpg",
+      "/images/products/Skeletal-Semi-Trailer-3.jpg",
+      "/images/products/Skeletal-Semi-Trailer-4.jpg"
+    ]
+  },
+  "sinotruck-side-curtain-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Side curtain semi-trailer",
+      "Overall dimensions": "13,000 × 2,500 × 3,320 mm",
+      "Axle": "3 × 13 t",
+      "Tyre": "12R22.5",
+      "Suspension": "10-plate leaf spring",
+      "Main beam": "Q345 steel I-beam",
+      "Braking": "ABS anti-lock braking system",
+      "King pin": "50 or 90 mm",
+      "Landing gear": "Dual-speed landing gear"
+    },
+    "image": "/images/products/Side-Curtain-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Side-Curtain-Semi-Trailer-1.jpg",
+      "/images/products/Side-Curtain-Semi-Trailer-3.jpg",
+      "/images/products/Side-Curtain-Semi-Trailer-4.jpg"
+    ]
+  },
+  "sinotruck-dry-van-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Dry van semi-trailer",
+      "Overall dimensions": "13,750 × 2,550 × 4,000 mm",
+      "Payload capacity": "60 t",
+      "Axle": "Tri-axle",
+      "Tyre": "11.00R20",
+      "Rim": "8.5-20",
+      "Suspension": "Mechanical suspension",
+      "Braking": "2-line air braking system",
+      "Electrical system": "24 V, LED lights, 7-pin connector",
+      "King pin": "50 or 90 mm"
+    },
+    "image": "/images/products/Dry-Van-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Dry-Van-Semi-Trailer-1.jpg",
+      "/images/products/Dry-Van-Semi-Trailer-3.jpg",
+      "/images/products/Dry-Van-Semi-Trailer-4.jpg",
+      "/images/products/Dry-Van-Semi-Trailer-5.jpg"
+    ]
+  },
+  "sinotruck-front-lifting-tipper-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Front lifting tipper semi-trailer",
+      "Overall dimensions": "12,300 × 2,550 × 3,720 mm",
+      "Payload capacity": "Up to 80 t",
+      "Axle": "16 t with air suspension",
+      "Tyre": "12.00R20",
+      "Main beam": "T700/Q345 steel",
+      "Lifting system": "Front hydraulic cylinder",
+      "Braking": "2-line air braking system"
+    },
+    "image": "/images/products/Front-Lifting-Tipper-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Front-Lifting-Tipper-Semi-Trailer-1.jpg",
+      "/images/products/Front-Lifting-Tipper-Semi-Trailer-3.jpg",
+      "/images/products/Front-Lifting-Tipper-Semi-Trailer-4.jpg",
+      "/images/products/Front-Lifting-Tipper-Semi-Trailer-5.jpg",
+      "/images/products/Front-Lifting-Tipper-Semi-Trailer-6.jpg"
+    ]
+  },
+  "sinotruck-double-side-dump-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Double side dump semi-trailer",
+      "Overall dimensions": "13,500 × 2,650 × 3,700 mm",
+      "Payload capacity": "Up to 80 t",
+      "Axle": "16 t",
+      "Tyre": "12.00R20",
+      "Body plate thickness": "3 mm side / 4 mm floor",
+      "Main beam": "T700/Q345 steel",
+      "Lifting system": "Hydraulic double-side dumping"
+    },
+    "image": "/images/products/Double-Side-Dump-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Double-Side-Dump-Semi-Trailer-1.jpg",
+      "/images/products/Double-Side-Dump-Semi-Trailer-3.jpg",
+      "/images/products/Double-Side-Dump-Semi-Trailer-4.jpg",
+      "/images/products/Double-Side-Dump-Semi-Trailer-5.jpg"
+    ]
+  },
+  "sinotruck-50ft-flatbed-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "Flatbed container semi-trailer",
+      "Overall dimensions": "12,400 × 2,500 × 1,540 mm",
+      "Payload capacity": "50 t",
+      "Axle": "4 × 16 t",
+      "Tyre": "12R22.5",
+      "Rim": "9.0-22.5",
+      "Suspension": "Mechanical suspension",
+      "King pin": "50 or 90 mm",
+      "Landing gear": "28 t, one-side operation"
+    },
+    "image": "/images/products/Flatbed-50ft-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/Flatbed-50ft-Semi-Trailer-1.jpg",
+      "/images/products/Flatbed-50ft-Semi-Trailer-3.jpg",
+      "/images/products/Flatbed-50ft-Semi-Trailer-4.jpg",
+      "/images/products/Flatbed-50ft-Semi-Trailer-5.jpg",
+      "/images/products/Flatbed-50ft-Semi-Trailer-6.jpg"
+    ]
+  },
+  "sinotruck-high-fence-semi-trailer": {
+    "specifications": {
+      "Vehicle type": "High fence semi-trailer",
+      "Overall dimensions": "13,000 × 2,550 × 3,850 mm",
+      "Payload capacity": "60 t",
+      "Axle": "4 × 13 t",
+      "Tyre": "12R22.5",
+      "Rim": "9.0-22.5",
+      "Body plate thickness": "3 mm chequered floor",
+      "Main beam": "T700/Q345 steel",
+      "Landing gear": "28 t, two-side operation",
+      "Braking": "Dual-line air braking system"
+    },
+    "image": "/images/products/High-Fence-Semi-Trailer-1.jpg",
+    "galleryImages": [
+      "/images/products/High-Fence-Semi-Trailer-1.jpg",
+      "/images/products/High-Fence-Semi-Trailer-3.jpg",
+      "/images/products/High-Fence-Semi-Trailer-4.jpg",
+      "/images/products/High-Fence-Semi-Trailer-5.jpg"
+    ]
   }
 } as const
 

@@ -128,7 +128,7 @@ test('剩余产品使用的历史参数标题全部归一为可逐行比较的�
   })
 })
 
-test('60 款产品都必须经过产品级事实审核后才能进入公开发布层', () => {
+test('67 款产品都必须经过产品级事实审核后才能进入公开发布层', () => {
   for (const source of allProducts) {
     assert.equal(hasPublishedProductCorrection(source.id), true, `${source.id} 尚未建立审核校正记录`)
     assert.deepEqual(preparePublishedProduct(source).detailedFeatures, {}, `${source.id} 仍暴露未审核的旧详情参数`)

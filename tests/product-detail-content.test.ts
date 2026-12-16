@@ -8,8 +8,8 @@ import { preparePublishedProduct } from '../lib/product-data/published-product'
 
 const forbiddenClaims = /(?:\b24\s*\/\s*7\b|warranty|guaranteed delivery|in stock|fuel savings?|reduce(?:s|d)? costs? by|financing|aggregateRating|five-star)/i
 
-test('60 个产品都生成完整且安全的独立详情内容', () => {
-  assert.equal(allProducts.length, 60)
+test('67 个产品都生成完整且安全的独立详情内容', () => {
+  assert.equal(allProducts.length, 67)
 
   const faqSignatures = new Set<string>()
   const performanceSummaries = new Set<string>()

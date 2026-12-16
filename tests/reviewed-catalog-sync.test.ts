@@ -42,7 +42,7 @@ test('审核同步把校正后的产品事实写成数据库可直接发布的�
   assert.deepEqual(update.performanceItems, detailContent.performanceItems)
 })
 
-test('审核同步先创建旧库快照，再在单次提交中更新全部 60 款且不删除产品', async () => {
+test('审核同步先创建旧库快照，再在单次提交中更新全部 67 款且不删除产品', async () => {
   const events: string[] = []
   const rows = allProducts.map(recordFromSource)
   const result = await synchronizeReviewedCatalog({
@@ -53,13 +53,13 @@ test('审核同步先创建旧库快照，再在单次提交中更新全部 60 �
     },
     commit: async (updates) => {
       events.push(`commit:${updates.length}`)
-      assert.equal(updates.length, 60)
-      assert.equal(new Set(updates.map((item) => item.id)).size, 60)
+      assert.equal(updates.length, 67)
+      assert.equal(new Set(updates.map((item) => item.id)).size, 67)
     },
   })
 
-  assert.deepEqual(events, ['backup', 'commit:60'])
-  assert.equal(result.reviewedProducts, 60)
+  assert.deepEqual(events, ['backup', 'commit:67'])
+  assert.equal(result.reviewedProducts, 67)
   assert.equal(result.databaseCopy, 'before-sync.db')
 })
 
@@ -77,7 +77,7 @@ test('数据库缺少任何审核产品时立即停止，既不备份也不写�
         commitCalled = true
       },
     }),
-    /数据库产品集合与 60 款审核清单不一致/,
+    /数据库产品集合与 67 款审核清单不一致/,
   )
   assert.equal(backupCalled, false)
   assert.equal(commitCalled, false)

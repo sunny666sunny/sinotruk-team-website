@@ -62,7 +62,7 @@ export async function synchronizeReviewedCatalog(dependencies: ReviewedCatalogSy
   const rowById = new Map(rows.map((row) => [row.id, row]))
   const missingIds = [...auditedProductIds].filter((id) => !rowById.has(id))
   if (missingIds.length) {
-    throw new Error(`数据库产品集合与 60 款审核清单不一致，缺少：${missingIds.join(', ')}`)
+    throw new Error(`数据库产品集合与 ${auditedProductIds.size} 款审核清单不一致，缺少：${missingIds.join(', ')}`)
   }
 
   const updates = [...auditedProductIds].map((id) => buildReviewedProductDatabaseUpdate(rowById.get(id)!))
