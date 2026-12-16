@@ -57,7 +57,7 @@ export default function Products({ products, settings }: { products: Procurement
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SeoHead input={{ path: '/products', pageType: 'collection', name: 'Commercial Truck Catalogue', description: 'Filter commercial trucks by drive form, application and power range. Build a procurement shortlist or compare up to four vehicles.', image: '/images/products/Heavy-Truck.webp', items: products.map((product) => ({ name: product.name, url: `/products/${product.category}/${product.subcategory}/${product.id}` })) }} />
+      <SeoHead input={{ path: '/products', pageType: 'collection', name: 'Commercial Truck Catalogue', description: 'Filter commercial trucks by drive form, application and power range. Build a procurement shortlist or compare up to four vehicles.', image: '/images/products/Heavy-Truck.webp', items: products.map((product) => ({ name: product.name, url: `/products/${product.category}/${product.subcategory}/${product.id}` })), override: { title: 'SINOTRUK Trucks & Trailers: HOWO, SITRAK Catalogue | SINOTRUK TEAM' } }} />
       <Header />
       <main id="main" className="industrial-page flex-grow pt-16 lg:pt-[72px]">
         <PageHero

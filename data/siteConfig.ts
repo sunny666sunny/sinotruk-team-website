@@ -92,8 +92,8 @@ export const productCategories = [
   {
     id: 'light-vehicle',
     name: 'Light Vehicle',
-    seoTitle: 'SINOTRUK Pickups & SUVs: Light Vehicle Range | SINOTRUK TEAM',
-    seoDescription: 'Compare SINOTRUK pickup and SUV models by passenger use, cargo-bed needs, drive type, engine, transmission and destination-market requirements.',
+    seoTitle: 'SINOTRUK SUVs & Pickup Trucks for Export | SINOTRUK TEAM',
+    seoDescription: 'Compare SINOTRUK VGV U70 Pro, VX7 and U75 Plus SUVs and Sinotruck pickup versions by seats, drive type, engine and export requirements. Ask for FOB price.',
     categoryDescription: 'Explore SINOTRUK pickup and SUV models for passenger travel, mixed cargo use and commercial transport, with configuration details available by model.',
     bannerImage: '/images/products/Light-Vehicle.webp',
     description: 'Pickup and SUV choices for passenger, cargo and mixed-use requirements',
@@ -114,8 +114,8 @@ export const productCategories = [
   {
     id: 'semi-trailer',
     name: 'Semi Trailer',
-    seoTitle: 'SINOTRUK Semi Trailers: Flatbed, Tanker & Low Bed | SINOTRUK TEAM',
-    seoDescription: 'Compare dump, fuel tanker, fence, sidewall, flatbed and low-bed semi trailers by cargo type, dimensions, axle layout and tractor compatibility.',
+    seoTitle: 'SINOTRUK Semi Trailer Trucks: Flatbed, Tanker & Lowbed | SINOTRUK TEAM',
+    seoDescription: 'Compare SINOTRUK semi trailer trucks — flatbed, lowbed, tanker and container trailers — by cargo type, dimensions, axle layout and tractor compatibility.',
     categoryDescription: 'Compare SINOTRUK dump, fuel tanker, fence, sidewall, flatbed and low-bed semi trailers for different cargo and loading requirements.',
     bannerImage: '/images/products/Semi-Trailer.webp',
     description: 'Trailer body types for bulk, liquid, equipment and general cargo',

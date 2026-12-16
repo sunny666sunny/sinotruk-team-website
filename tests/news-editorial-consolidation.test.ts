@@ -14,14 +14,14 @@ const bannedClaims = [
   'guaranteed',
 ]
 
-test('news catalogue contains 14 distinct pillars and 22 redirects', () => {
+test('news catalogue contains 18 distinct pillars and 22 redirects', () => {
   const canonicalSlugs = new Set(newsItems.map((item) => item.slug))
   const removedSlugs = Object.keys(newsRedirects)
 
-  assert.equal(newsItems.length, 14)
-  assert.equal(canonicalSlugs.size, 14)
+  assert.equal(newsItems.length, 18)
+  assert.equal(canonicalSlugs.size, 18)
   assert.equal(removedSlugs.length, 22)
-  assert.equal(new Set([...canonicalSlugs, ...removedSlugs]).size, 36)
+  assert.equal(new Set([...canonicalSlugs, ...removedSlugs]).size, 40)
 
   for (const [source, destination] of Object.entries(newsRedirects)) {
     assert.ok(!canonicalSlugs.has(source), `${source} must not remain as an article`)
@@ -30,10 +30,10 @@ test('news catalogue contains 14 distinct pillars and 22 redirects', () => {
 })
 
 test('each pillar has an independent SEO and editorial contract', () => {
-  assert.equal(new Set(newsItems.map((item) => item.title.toLowerCase())).size, 14)
-  assert.equal(new Set(newsItems.map((item) => item.seoTitle.toLowerCase())).size, 14)
-  assert.equal(new Set(newsItems.map((item) => item.seoDescription.toLowerCase())).size, 14)
-  assert.equal(new Set(newsItems.map((item) => item.keywords[0]?.toLowerCase())).size, 14)
+  assert.equal(new Set(newsItems.map((item) => item.title.toLowerCase())).size, 18)
+  assert.equal(new Set(newsItems.map((item) => item.seoTitle.toLowerCase())).size, 18)
+  assert.equal(new Set(newsItems.map((item) => item.seoDescription.toLowerCase())).size, 18)
+  assert.equal(new Set(newsItems.map((item) => item.keywords[0]?.toLowerCase())).size, 18)
 
   for (const item of newsItems) {
     const words = item.content.match(/[A-Za-z0-9][A-Za-z0-9'-]*/g) ?? []

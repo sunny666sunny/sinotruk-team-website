@@ -485,6 +485,138 @@ Electrical work should follow the vehicle service procedure and be performed by 
 
 Save the matched diagram reference, diagnostic readings, fault cause, parts fitted and final test. For an electrical parts enquiry, send the controller or harness part number with connector photographs rather than ordering from the truck name. The parts catalogue can narrow the component family, while a service request should include the evidence pack so that the correct diagram and part can be checked together.`,
   },
+  {
+    slug: 'sinotruk-trailer-wiring-diagram-and-connector-identification',
+    title: 'Trailer Wiring Diagram and Connector Identification',
+    date: '2026-12-16', updatedAt: REVIEWED_AT,
+    image: '/images/news/HOWO-TX-6x4-tractor13.webp', category: 'Industry Insights',
+    excerpt: 'Identify the correct trailer wiring layout and connector type before troubleshooting lighting, ABS or auxiliary circuits on a SINOTRUK semi trailer.',
+    seoTitle: 'Semi Trailer Wiring Diagram and Connector Identification',
+    seoDescription: 'Identify the correct semi trailer wiring diagram, connector type and ABS signal path before troubleshooting lighting or auxiliary circuits.',
+    keywords: ['semi trailer wiring diagram', 'trailer wiring diagram', 'trailer connector identification', 'trailer ABS wiring'],
+    internalLinks: ['/products/semi-trailer', '/parts', '/service'],
+    content: `Trailer wiring differs between markets, body types and ABS generations. A diagram copied from a similar trailer can send a technician to the wrong pin or fuse. Establish the trailer identity first, then match the connector and circuit layout before any testing starts.
+
+## Start with the trailer identity
+
+Record the trailer manufacturer plate, VIN or serial context, axle layout, body type and the ABS or ECU label fitted to the trailer. Note the market and any previous lighting or body modifications. This context determines which wiring revision applies and is the same information a supplier needs to answer a diagram request.
+
+- Trailer model, serial number and production year.
+- ABS or braking-controller make and part number.
+- Body type: flatbed, lowbed, tanker, container or other.
+- Photographs of both sides of the connector and the fuse or junction box.
+
+## Match the connector before testing
+
+Connector shape, keying, pin count and wire colours vary between 7-pin, 15-pin and market-specific formats. Compare the physical connector with the diagram instead of assuming the pinout from the plug appearance alone. If the trailer has been re-wired, mark the non-standard splices so they are not mistaken for factory wiring.
+
+## Separate lighting from ABS circuits
+
+Lighting faults and ABS signal faults follow different paths. Treat stop lamps, indicators and side markers as one group, and ABS power, ground and sensor signals as another. Testing one group with a diagram meant for the other can produce misleading readings and damage controllers. Use the service procedure for the braking system and have safety-critical work performed by a competent technician.
+
+## Record the evidence for the parts enquiry
+
+Save voltage readings with their test conditions, connector photographs, fuse positions and the diagram revision used. For a parts enquiry, send the connector or ABS part number with pin-count photographs rather than the trailer name alone. The parts catalogue can narrow the component family, while the evidence pack ensures the correct diagram and part are checked together.`,
+  },
+  {
+    slug: 'howo-fuse-box-and-relay-identification-guide',
+    title: 'HOWO Fuse Box and Relay Identification',
+    date: '2026-12-16', updatedAt: REVIEWED_AT,
+    image: '/images/news/HOWO-MAX-6x4-tractor2.webp', category: 'Industry Insights',
+    excerpt: 'Locate and document the correct HOWO fuse and relay layout before replacing components or diagnosing an electrical fault.',
+    seoTitle: 'HOWO Fuse Box and Relay Identification Guide',
+    seoDescription: 'Locate the HOWO fuse box, document the relay layout and diagnose electrical faults without guessing fuse assignments.',
+    keywords: ['HOWO fuse box diagram', 'HOWO relay chart', 'HOWO fuse location', 'HOWO electrical troubleshooting'],
+    internalLinks: ['/parts', '/service', '/contact'],
+    content: `Fuse and relay layouts change with cab type, engine, emissions equipment and controller revision. A chart from another HOWO configuration may list the wrong circuit. Document the actual box in the vehicle before replacing anything.
+
+## Photograph the box before replacing anything
+
+Open the fuse and relay cover and photograph the printed chart and the populated positions together. Record the VIN context, cab type and engine identification visible in the cab. If the cover chart is missing or unreadable, note the fuse positions and wire colours instead of relying on an online image without document identity.
+
+- Fuse box location and cover photograph.
+- Position number, rating and circuit name as printed.
+- Relay part numbers and any non-standard additions.
+- The fault symptom and the conditions under which it appears.
+
+## Read a fault without guessing
+
+A blown fuse indicates an over-current event, not the cause of it. Before replacing it, inspect the related circuit for chafed wires, water ingress, aftermarket equipment and damaged pins. Replacing a fuse repeatedly without finding the fault can overheat the harness. If the same fuse fails again, stop and diagnose the circuit with the correct service information.
+
+## Replace with the specified rating only
+
+Fit fuses of the rating printed for the position. Substituting a higher rating removes the protection the circuit was designed with. Relays should be matched by part number and terminal layout rather than pin count alone, because visually similar relays can differ internally.
+
+## Preserve the repair trail
+
+Save the fuse chart photograph, the fault history, readings, components fitted and the final test result. For a parts enquiry, send the relay or fuse-box part number with a photograph of the position labels. The parts catalogue can narrow the family, while a service request should include the evidence pack so the correct part and circuit are checked together.`,
+  },
+  {
+    slug: 'howo-instrument-cluster-warning-lights-explained',
+    title: 'HOWO Instrument Cluster Warning Lights Explained',
+    date: '2026-12-16', updatedAt: REVIEWED_AT,
+    image: '/images/news/HOWO-TX-4.webp', category: 'Industry Insights',
+    excerpt: 'Group HOWO dashboard warning lights by urgency so a driver knows which faults stop the vehicle and which can be scheduled for service.',
+    seoTitle: 'HOWO Dashboard Warning Lights Explained',
+    seoDescription: 'Understand HOWO instrument cluster warning lights, which faults require an immediate stop and how to record conditions for service diagnosis.',
+    keywords: ['HOWO dashboard warning lights', 'HOWO instrument cluster symbols', 'HOWO engine warning light', 'truck dashboard indicators'],
+    internalLinks: ['/service/after-sales-service', '/parts', '/contact'],
+    content: `Dashboard warnings group into a few practical categories. Learning which ones require an immediate stop and which allow a scheduled inspection helps a fleet protect both the driver and the powertrain.
+
+## Group the warnings by urgency
+
+Stop-driving warnings typically include low oil pressure, high coolant temperature, brake-system faults and air-pressure loss in the braking system. These indicate a condition that can cause immediate damage or make the vehicle unsafe. Schedule-inspection warnings include engine-management indicators, emission-system notices and non-critical body or lamp faults. The exact symbols vary with cab and model year, so use the owner handbook for the specific vehicle rather than a generic image.
+
+- Red warnings: stop safely and investigate before continuing.
+- Amber warnings: record the condition and schedule diagnosis.
+- Information indicators: confirm the system state and clear only after verification.
+
+## Stop-driving versus scheduled checks
+
+A warning light does not identify the failed component by itself. Low oil pressure, for example, may relate to oil level, a sensor or the pump — but the safe response is the same: stop the engine and check. Do not clear a warning without recording the conditions that triggered it, or the fault history needed for diagnosis is lost.
+
+## Record the conditions for service diagnosis
+
+Note the warning shown, engine speed, load, road grade, temperature and whether the fault is steady or intermittent. Photograph the cluster with the warning visible. This record is what a service request should include alongside the VIN context and recent repair history, so the technician starts from evidence rather than from the symptom description alone.
+
+## Diagnose before replacing parts
+
+Warning lights are triggers for diagnosis, not parts lists. Sensor replacement without checking wiring, grounds and the underlying condition often repeats the fault. Use the service procedure for the electrical system and have safety-critical work performed by a competent technician. For a parts enquiry, send the vehicle identification and the recorded conditions so the correct component can be checked.`,
+  },
+  {
+    slug: 'sinotruck-pickup-and-vgv-suv-range-comparison',
+    title: 'Sinotruck Pickup and VGV SUV Range Compared',
+    date: '2026-12-16', updatedAt: REVIEWED_AT,
+    image: '/images/products/3-Pickup-Off-road-1.jpg', category: 'Procurement Guides',
+    excerpt: 'Compare Sinotruck pickup versions with VGV SUV models by seating, cargo role, drive type and destination-market requirements before requesting a quote.',
+    seoTitle: 'Sinotruck Pickup vs VGV SUV: Which Fits Your Market',
+    seoDescription: 'Compare Sinotruck pickup versions and VGV SUV models — U70 Pro, VX7, U75 Plus — by seating, cargo role, drive type and export requirements.',
+    keywords: ['sinotruk suv', 'sinotruck pickup', 'VGV U70 Pro', 'VGV U75 Plus'],
+    internalLinks: ['/products/light-vehicle', '/products/light-vehicle/pickup', '/products/light-vehicle/suv'],
+    content: `Pickups and SUVs serve different roles in the same light-vehicle range. Separating the two body styles before comparing specifications prevents a passenger-focused model from being shortlisted for cargo work, or the reverse.
+
+## Separate the two roles
+
+The pickup group covers off-road, passenger and commercial versions with a cargo bed behind the cabin. The SUV group covers the published VGV models — U70 Pro, VX7 and U75 Plus — built around passenger accommodation. Decide first whether the purchase must carry payload, passengers, or both, because that single decision removes most of the wrong candidates.
+
+## Compare the published configuration fields
+
+For either body style, compare the same fields: seating capacity, drive type, engine, transmission, tyres and overall dimensions. Pickup buyers should also confirm cargo-bed size and payload against the load they actually plan to carry. SUV buyers should confirm seating layout and passenger space against the number of occupants and the expected trip profile. Use the individual model page for published figures and keep both candidates on one comparison sheet.
+
+- Seating capacity and cabin layout for the expected passengers.
+- Drive type: two-wheel or four-wheel drive for the actual road conditions.
+- Engine and transmission combination published for the version.
+- Cargo-bed size and payload for pickups; passenger space for SUVs.
+- Overall dimensions against local parking, garage and loading limits.
+
+## Match the version to the operating conditions
+
+An off-road pickup version and a passenger pickup version share a platform but differ in suspension tuning and interior focus. In the same way, two SUV models can differ in drive type and seating. Provide the road conditions, daily distance, loading method and passenger count with the enquiry so the configuration recommendation starts from the real use case rather than the brochure headline.
+
+## Check destination-market requirements before quoting
+
+Seating, emissions and lighting equipment must match the destination country's registration rules. State the destination market, required right-hand or left-hand drive, preferred colour and any local equipment when requesting a quote. The light-vehicle catalogue lists the published pickup and SUV models, while a complete enquiry attaches the version details so the final configuration and export documents can be confirmed together.`,
+  },
 ]
 
 export const newsRedirects: Record<string, string> = {

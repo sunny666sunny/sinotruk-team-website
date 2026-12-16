@@ -6,7 +6,7 @@ import { buildReviewedNewsRows, synchronizeReviewedNews } from '../lib/content/r
 
 test('reviewed news rows preserve editorial and SEO fields', () => {
   const rows = buildReviewedNewsRows()
-  assert.equal(rows.length, 14)
+  assert.equal(rows.length, 18)
   assert.deepEqual(JSON.parse(rows[0].keywords), newsItems[0].keywords)
   assert.deepEqual(JSON.parse(rows[0].internalLinks), newsItems[0].internalLinks)
   assert.equal(rows[0].updatedAt.toISOString().slice(0, 10), '2026-08-02')
@@ -18,10 +18,10 @@ test('reviewed news sync backs up before one commit', async () => {
     createBackup: async () => { events.push('backup'); return { databaseCopy: 'backup.db' } },
     commit: async (rows, removedSlugs) => {
       events.push('commit')
-      assert.equal(rows.length, 14)
+      assert.equal(rows.length, 18)
       assert.deepEqual(new Set(removedSlugs), new Set(Object.keys(newsRedirects)))
     },
   })
   assert.deepEqual(events, ['backup', 'commit'])
-  assert.deepEqual(result, { reviewedNews: 14, removedNews: 22, databaseCopy: 'backup.db' })
+  assert.deepEqual(result, { reviewedNews: 18, removedNews: 22, databaseCopy: 'backup.db' })
 })
