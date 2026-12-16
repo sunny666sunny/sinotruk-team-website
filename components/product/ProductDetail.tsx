@@ -10,7 +10,7 @@ import { ProductMediaPanel } from '@/components/industrial/catalogue/ProductMedi
 import { RelatedContent } from '@/components/industrial/catalogue/RelatedContent';
 import { StickyRfqActions } from '@/components/industrial/catalogue/StickyRfqActions';
 import { groupSpecifications } from '@/lib/procurement/group-specifications';
-import { generateProductDetailContent } from '@/lib/product-detail/generate';
+import { generateProductDetailContent, normalizeProductDetailContent } from '@/lib/product-detail/generate';
 import { PerformanceSection } from './PerformanceSection';
 import { ApplicationAreasSection } from './ApplicationAreasSection';
 import { SolutionsSection } from './SolutionsSection';
@@ -19,7 +19,7 @@ import { ProductFaqSection } from './ProductFaqSection';
 
 export default function ProductDetail({ product }: { product: Product }) {
   const groups = groupSpecifications(product.specifications);
-  const detailContent = product.detailContent ?? generateProductDetailContent(product);
+  const detailContent = product.detailContent ? normalizeProductDetailContent(product.detailContent, product) : generateProductDetailContent(product);
   const hasUnreviewedDetails = Boolean(product.detailedFeatures && Object.keys(product.detailedFeatures).length);
 
   return (

@@ -3,7 +3,7 @@ import {
   toRawProduct,
   type ProductRecord,
 } from '@/lib/content/serializers'
-import { generateProductDetailContent } from '@/lib/product-detail/generate'
+import { generateProductDetailContent, normalizeProductDetailContent } from '@/lib/product-detail/generate'
 import { canonicalizeSpecifications, preparePublishedProduct } from '@/lib/product-data/published-product'
 
 export type ReviewedProductDatabaseUpdate = {
@@ -22,6 +22,7 @@ export type ReviewedProductDatabaseUpdate = {
 }
 
 const auditedProductIds = new Set(allProducts.map((product) => product.id))
+const sourceById = new Map(allProducts.map((product) => [product.id, product]))
 
 export function buildReviewedProductDatabaseUpdate(record: ProductRecord): ReviewedProductDatabaseUpdate {
   const rawProduct = toRawProduct(record)
@@ -29,7 +30,11 @@ export function buildReviewedProductDatabaseUpdate(record: ProductRecord): Revie
   const normalizedSpecs = canonicalizeSpecifications(reviewedProduct.specifications, reviewedProduct.category)
   const drive = normalizedSpecs['Drive type']
   const power = normalizedSpecs['Engine power'] || normalizedSpecs['Motor power']
-  const detailContent = generateProductDetailContent(reviewedProduct)
+  // 数据库中滞留的旧详情不可信；人工审核内容只来自源数据文件，缺失时回退到生成内容
+  const source = sourceById.get(record.id)
+  const detailContent = source?.detailContent
+    ? normalizeProductDetailContent(source.detailContent, reviewedProduct)
+    : generateProductDetailContent(reviewedProduct)
 
   return {
     id: record.id,

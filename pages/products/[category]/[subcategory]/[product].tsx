@@ -5,7 +5,7 @@ import ProductDetail from '@/components/product/ProductDetail'
 import type { ProcurementProduct } from '@/lib/content/serializers'
 import { getPublishedProduct, getPublishedProducts } from '@/lib/content/repository'
 import { SeoHead } from '@/components/seo/SeoHead'
-import { generateProductDetailContent } from '@/lib/product-detail/generate'
+import { generateProductDetailContent, normalizeProductDetailContent } from '@/lib/product-detail/generate'
 import { getPublicSettings, type PublicSettings } from '@/lib/site-settings'
 
 interface ProductDetailPageProps {
@@ -32,7 +32,7 @@ export default function ProductDetailPage({ product, seoTitle, seoDescription, c
     )
   }
 
-  const detailContent = product.detailContent ?? generateProductDetailContent(product)
+  const detailContent = product.detailContent ? normalizeProductDetailContent(product.detailContent, product) : generateProductDetailContent(product)
   const resolvedCanonicalPath = canonicalPath || `/products/${product.category}/${product.subcategory}/${product.id}`
   const additionalProperties = Object.entries({ ...product.specifications, ...(product.detailedFeatures || {}) })
     .filter((entry): entry is [string, string] => Boolean(entry[1]))
