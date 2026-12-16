@@ -8,7 +8,7 @@ import { productCategories } from '@/data/siteConfig'
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // 以下路径已在静态入口中声明，避免与导入的静态页 PageContent 记录重复收录
-  const staticEntries = new Set(['/', '/products', '/parts', '/news', '/about', '/service', '/contact'])
+  const staticEntries = new Set(['/', '/products', '/parts', '/news', '/about', '/service', '/contact', '/video', '/about/who-we-are', '/about/our-journey', '/about/our-facilities'])
   const seededStaticIds = staticPageIds.filter((id) => staticEntries.has(`/${id}`))
   const [products, parts, news, pages] = await Promise.all([
     prisma.product.findMany({ where: { isActive: true }, select: { id: true, name: true, specifications: true, categoryId: true, subcategoryId: true, updatedAt: true } }),
@@ -17,7 +17,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     prisma.pageContent.findMany({ where: { status: 'published', noindex: false, id: { notIn: seededStaticIds } }, select: { id: true, updatedAt: true } }),
   ])
   const entries = [
-    '/', '/products', '/parts', '/news', '/about', '/service', '/contact',
+    '/', '/products', '/parts', '/news', '/about', '/service', '/contact', '/video', '/about/who-we-are', '/about/our-journey', '/about/our-facilities',
     ...productCategories.flatMap((category) => [
       `/products/${category.id}`,
       ...category.subcategories.map((sub) => `/products/${category.id}/${sub.id}`),

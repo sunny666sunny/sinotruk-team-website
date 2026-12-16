@@ -65,7 +65,7 @@ export function FeaturedVehicleRail({ products }: FeaturedVehicleRailProps) {
         <div className="industrial-home-vehicle-rail">
           {products.map((product, index) => (
             <article className="industrial-home-vehicle-card" key={product.id}>
-              <Link href={productHref(product)} aria-label={`View ${product.name}`}>
+              <Link href={productHref(product)}>
                 <span className="industrial-home-vehicle-image">
                   <Image
                     src={product.image}
