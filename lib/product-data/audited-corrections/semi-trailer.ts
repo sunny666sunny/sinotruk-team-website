@@ -1,6 +1,15 @@
 import { allProducts } from '@/data/products'
 
-const sourceSpecs = (id: string) => allProducts.find((item) => item.id === id)!.specifications
+// 7 款新上架产品的审核内容统一从源数据文件派生，防止双处漂移
+const sourceCorrection = (id: string) => {
+  const product = allProducts.find((item) => item.id === id)!
+  return {
+    specifications: product.specifications,
+    image: product.image,
+    bannerImage: product.bannerImage,
+    galleryImages: product.galleryImages,
+  }
+}
 
 const corrections = {
   "sinotruck-fuel-tanker-trailer-truck": {
@@ -111,13 +120,13 @@ const corrections = {
       "/images/products/3-Low-Bed-Semi-Trailer-7.jpg"
     ]
   },
-  "sinotruck-skeletal-container-semi-trailer": { specifications: sourceSpecs('sinotruck-skeletal-container-semi-trailer') },
-  "sinotruck-side-curtain-semi-trailer": { specifications: sourceSpecs('sinotruck-side-curtain-semi-trailer') },
-  "sinotruck-dry-van-semi-trailer": { specifications: sourceSpecs('sinotruck-dry-van-semi-trailer') },
-  "sinotruck-front-lifting-tipper-semi-trailer": { specifications: sourceSpecs('sinotruck-front-lifting-tipper-semi-trailer') },
-  "sinotruck-double-side-dump-semi-trailer": { specifications: sourceSpecs('sinotruck-double-side-dump-semi-trailer') },
-  "sinotruck-50ft-flatbed-semi-trailer": { specifications: sourceSpecs('sinotruck-50ft-flatbed-semi-trailer') },
-  "sinotruck-high-fence-semi-trailer": { specifications: sourceSpecs('sinotruck-high-fence-semi-trailer') },
+  "sinotruck-skeletal-container-semi-trailer": sourceCorrection('sinotruck-skeletal-container-semi-trailer'),
+  "sinotruck-side-curtain-semi-trailer": sourceCorrection('sinotruck-side-curtain-semi-trailer'),
+  "sinotruck-dry-van-semi-trailer": sourceCorrection('sinotruck-dry-van-semi-trailer'),
+  "sinotruck-front-lifting-tipper-semi-trailer": sourceCorrection('sinotruck-front-lifting-tipper-semi-trailer'),
+  "sinotruck-double-side-dump-semi-trailer": sourceCorrection('sinotruck-double-side-dump-semi-trailer'),
+  "sinotruck-50ft-flatbed-semi-trailer": sourceCorrection('sinotruck-50ft-flatbed-semi-trailer'),
+  "sinotruck-high-fence-semi-trailer": sourceCorrection('sinotruck-high-fence-semi-trailer'),
 }
 
 export default corrections
